@@ -4,6 +4,7 @@ import dev.architectury.hooks.client.screen.ScreenAccess;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.DisconnectedScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -21,6 +22,7 @@ import org.slf4j.LoggerFactory;
 import top.likoslupus.continuebuttoncontinued.ContinueButtonConstants;
 import top.likoslupus.continuebuttoncontinued.config.ContinueButtonConfig;
 
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -107,6 +109,19 @@ public final class ContinueButtonController {
 
         this.continueButton = access.addRenderableWidget(builder.build());
 
+        if (singleplayerButton != null) {
+            // Keep the Continue button next to Singleplayer in the widget lists. Mod Menu's
+            // CLASSIC title-screen style walks these lists and shifts buttons based on their
+            // position relative to the vanilla buttons; a Continue button appended at the end
+            // would be shifted down onto the Multiplayer row.
+            moveAfter(access.getRenderables(), singleplayerButton, this.continueButton);
+            moveAfter(access.getNarratables(), singleplayerButton, this.continueButton);
+
+            @SuppressWarnings("unchecked")
+            var children = (List<GuiEventListener>) screen.children();
+            moveAfter(children, singleplayerButton, this.continueButton);
+        }
+
         if (!config.lastLocal()
                 && !config.serverAddress().isEmpty()
         ) {
@@ -124,6 +139,20 @@ public final class ContinueButtonController {
                 .map(renderable -> (Button) renderable)
                 .findFirst()
                 .orElse(null);
+    }
+
+    /**
+     * Moves {@code widget} directly after {@code anchor} in {@code entries}. Widget order matters
+     * to layout mods such as Mod Menu, which reposition title-screen buttons by iterating the
+     * screen's widget lists.
+     */
+    private static <T> void moveAfter(List<T> entries, T anchor, T widget) {
+        if (!entries.remove(widget)) {
+            return;
+        }
+
+        var anchorIndex = entries.indexOf(anchor);
+        entries.add(anchorIndex >= 0 ? anchorIndex + 1 : entries.size(), widget);
     }
 
     private void openLastTarget() {
