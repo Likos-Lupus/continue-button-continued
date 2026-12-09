@@ -1,8 +1,4 @@
-plugins {
-    id("dev.kikugie.stonecutter")
-}
-
-stonecutter active "26.3-fabric" /* [SC] DO NOT EDIT */
+stonecutter active "26.4-fabric" /* [SC] DO NOT EDIT */
 
 tasks.register("chiseledBuild") {
     group = "build"
@@ -19,5 +15,5 @@ tasks.register("chiseledClean") {
 tasks.register("buildActive") {
     group = "build"
     description = "Builds and collects the active version."
-    dependsOn(":${stonecutter.current?.project ?: error("No active Stonecutter version")}:buildAndCollect")
+    dependsOn(":${stonecutter.active?.project ?: error("No active Stonecutter version")}:buildAndCollect")
 }

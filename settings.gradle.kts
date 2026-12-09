@@ -11,7 +11,8 @@ pluginManagement {
 }
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+    id("org.gradle.toolchains.foojay-resolver-convention") version
+            "1.0.0"
     id("dev.kikugie.stonecutter") version
             providers.gradleProperty("stonecutter_version").get()
     id("dev.kikugie.loom-back-compat") version
@@ -35,10 +36,9 @@ stonecutter {
         }
 
         target("26.1.2")
-        target("26.2")
-        target("26.3")
+        target("26.4")
 
-        vcsVersion = "26.3-fabric"
+        vcsVersion = "26.4-fabric"
     }
 }
 

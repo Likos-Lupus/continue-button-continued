@@ -2,25 +2,23 @@ plugins {
     id("dev.kikugie.loom-back-compat")
 }
 
-val modId = providers.gradleProperty("archives_base_name").get()
+val modId = "continue-button-continued"
 val modVersion = providers.gradleProperty("mod_version").get()
 val mcVersion = sc.current.version
 
 val neoForgeVersion = when (mcVersion) {
-    "26.1.2" -> "26.1.2.114"
-    "26.2" -> "26.2.0.88"
-    "26.3" -> "26.3.0.46-beta"
+    "26.1.2" -> "26.1.2.130"
+    "26.4" -> "26.4.0.0-beta"
     else -> error("No NeoForge version configured for Minecraft $mcVersion")
 }
 
 val architecturyVersion = when (mcVersion) {
-    "26.1.2" -> "20.1.16"
-    "26.2" -> "21.1.11"
-    "26.3" -> "22.0.3"
+    "26.1.2" -> "20.2.19"
+    "26.4" -> "23.0.1"
     else -> error("No Architectury API version configured for Minecraft $mcVersion")
 }
 
-group = providers.gradleProperty("maven_group").get()
+group = "top.likoslupus"
 version = "$modVersion+$mcVersion"
 base.archivesName.set("$modId-neoforge")
 

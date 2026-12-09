@@ -40,9 +40,9 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=${loader_version}",
+    "fabricloader": "*",
     "minecraft": "~${minecraft_version}",
     "java": ">=25",
-    "architectury": ">=${architectury_version}"
+    "architectury": "*"
   }
 }

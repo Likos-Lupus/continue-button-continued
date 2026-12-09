@@ -30,6 +30,6 @@ side = "CLIENT"
 [[dependencies.continuebuttoncontinued]]
 modId = "architectury"
 type = "required"
-versionRange = "[${architectury_version},)"
+versionRange = "*"
 ordering = "AFTER"
 side = "CLIENT"

@@ -133,26 +133,12 @@ public final class ContinueButtonController {
         var singleplayerMessage = translatable(ContinueButtonConstants.TRANSLATION_MENU_SINGLEPLAYER);
         return access.getRenderables().stream()
                 .filter(renderable -> renderable instanceof Button button
-                        && button.visible
+                        && isVisible(button)
                         && singleplayerMessage.equals(button.getMessage())
                 )
                 .map(renderable -> (Button) renderable)
                 .findFirst()
                 .orElse(null);
-    }
-
-    /**
-     * Moves {@code widget} directly after {@code anchor} in {@code entries}. Widget order matters
-     * to layout mods such as Mod Menu, which reposition title-screen buttons by iterating the
-     * screen's widget lists.
-     */
-    private static <T> void moveAfter(List<T> entries, T anchor, T widget) {
-        if (!entries.remove(widget)) {
-            return;
-        }
-
-        var anchorIndex = entries.indexOf(anchor);
-        entries.add(anchorIndex >= 0 ? anchorIndex + 1 : entries.size(), widget);
     }
 
     private void openLastTarget() {
@@ -218,6 +204,28 @@ public final class ContinueButtonController {
         return null;
     }
 
+    /**
+     * Moves {@code widget} directly after {@code anchor} in {@code entries}. Widget order matters
+     * to layout mods such as Mod Menu, which reposition title-screen buttons by iterating the
+     * screen's widget lists.
+     */
+    private static <T> void moveAfter(
+            List<T> entries,
+            T anchor,
+            T widget
+    ) {
+        if (!entries.remove(widget)) {
+            return;
+        }
+
+        var anchorIndex = entries.indexOf(anchor);
+        entries.add(
+                anchorIndex >= 0
+                        ? anchorIndex + 1
+                        : entries.size(), widget
+        );
+    }
+
     private void startRemotePing() {
         if (pingState != PingState.IDLE) {
             return;
@@ -251,6 +259,14 @@ public final class ContinueButtonController {
                 Minecraft.getInstance().execute(() -> failPing(generation));
             }
         });
+    }
+
+    private static boolean isVisible(Button button) {
+        //? if >=26.4 {
+        return button.isVisible();
+        //?} else {
+        /*return button.visible;*/
+        //?}
     }
 
     private Tooltip createLocalTooltip() {

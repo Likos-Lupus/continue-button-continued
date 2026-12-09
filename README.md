@@ -51,7 +51,7 @@ location so existing users can keep their last saved world or server.
 ## Building from source
 
 This project uses [Stonecutter](https://stonecutter.kikugie.dev/) to build Fabric and NeoForge jars
-for every supported Minecraft version. Supported versions are **26.1.2**, **26.2**, and **26.3**.
+for every supported Minecraft version. Supported versions are **26.1.2** and **26.4**.
 
 Build and collect every loader/version combination:
 
